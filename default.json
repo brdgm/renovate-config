@@ -1,3 +1,4 @@
+
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
@@ -6,11 +7,35 @@
     ":disableRateLimiting"
   ],
   "labels": ["dependencies"],
-  "schedule": ["before 4am on the first day of the month"],
+  "timezone": "Europe/Berlin",
+
+  // Regular dependency updates: 1st day of each month, all day.
+  "schedule": ["* * 1 * *"],
+
+  // Allow existing PRs to be updated outside the scheduled window.
+  "updateNotScheduled": true,
+
+  // Use GitHub-native automerge and keep PRs up to date.
+  "platformAutomerge": true,
+  "rebaseWhen": "behind-base-branch",
+
   "separateMajorMinor": false,
+
+  // Do not create dedicated security update PRs.
+  // Vulnerabilities are addressed through monthly dependency updates
+  // and lock file maintenance, with GitHub alerts as a safety net.
   "vulnerabilityAlerts": {
     "enabled": false
   },
+
+  // Refresh transitive dependencies: 3rd day of each month, all day.
+  // Allow regular dependency updates to be merged first.
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* * 3 * *"],
+    "automerge": true
+  },
+
   "packageRules": [
     {
       "matchUpdateTypes": ["major", "minor", "patch", "pin", "pinDigest", "digest"],
