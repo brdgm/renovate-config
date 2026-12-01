@@ -18,12 +18,20 @@
 
   "separateMajorMinor": false,
 
+  // Allow explicitly declared Git dependencies with npm 12+,
+  // required for our eslint-plugin-i18n-json fork.
+  // Keep transitive Git dependencies blocked for security reasons.
+  "npmrc": "allow-git=root\n",
+  "npmrcMerge": true,
+
   // Do not create dedicated security update PRs.
+  // GitHub Dependabot alerts provide continuous vulnerability monitoring.
   "vulnerabilityAlerts": {
     "enabled": false
   },
 
-  // Refresh transitive dependencies on the 3rd day of each month.
+  // Refresh transitive dependencies on the 3rd day of each month,
+  // after regular dependency updates have ideally been merged.
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["* * 3 * *"],
@@ -37,8 +45,9 @@
       "groupName": "dependencies",
       "automerge": true,
 
-      // Keep the grouped PR open throughout the 1st day.
-      // Only allow automerge from the 2nd day onwards.
+      // Keep the grouped PR open throughout the 1st day to collect
+      // all available updates and avoid successive individual PRs.
+      // Renovate-managed automerge is allowed from the 2nd day onwards.
       "platformAutomerge": false,
       "automergeSchedule": ["* * 2-31 * *"]
     },
