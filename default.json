@@ -9,38 +9,38 @@
   "labels": ["dependencies"],
   "timezone": "Europe/Berlin",
 
-  // Regular dependency updates: 1st day of each month, all day.
+  // Collect regular dependency updates on the 1st day of each month.
   "schedule": ["* * 1 * *"],
 
   // Allow existing PRs to be updated outside the scheduled window.
   "updateNotScheduled": true,
-
-  // Use GitHub-native automerge and keep PRs up to date.
-  "platformAutomerge": true,
   "rebaseWhen": "behind-base-branch",
 
   "separateMajorMinor": false,
 
   // Do not create dedicated security update PRs.
-  // Vulnerabilities are addressed through monthly dependency updates
-  // and lock file maintenance, with GitHub alerts as a safety net.
   "vulnerabilityAlerts": {
     "enabled": false
   },
 
-  // Refresh transitive dependencies: 3rd day of each month, all day.
-  // Allow regular dependency updates to be merged first.
+  // Refresh transitive dependencies on the 3rd day of each month.
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["* * 3 * *"],
-    "automerge": true
+    "automerge": true,
+    "platformAutomerge": true
   },
 
   "packageRules": [
     {
       "matchUpdateTypes": ["major", "minor", "patch", "pin", "pinDigest", "digest"],
       "groupName": "dependencies",
-      "automerge": true
+      "automerge": true,
+
+      // Keep the grouped PR open throughout the 1st day.
+      // Only allow automerge from the 2nd day onwards.
+      "platformAutomerge": false,
+      "automergeSchedule": ["* * 2-31 * *"]
     },
     {
       "matchDepNames": ["typescript"],
