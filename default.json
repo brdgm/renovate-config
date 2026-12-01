@@ -43,6 +43,10 @@
     {
       "matchUpdateTypes": ["major", "minor", "patch", "pin", "pinDigest", "digest"],
       "groupName": "dependencies",
+
+      // Use the group name even if only one dependency is updated.
+      "groupSingleUpdates": true,
+
       "automerge": true,
 
       // Keep the grouped PR open throughout the 1st day to collect
