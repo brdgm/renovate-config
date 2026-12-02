@@ -3,18 +3,31 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    ":semanticCommitsDisabled",
-    ":disableRateLimiting"
+    ":semanticCommitsDisabled"
   ],
   "labels": ["dependencies"],
   "timezone": "Europe/Berlin",
 
-  // Collect regular dependency updates on the 1st day of each month.
-  "schedule": ["* * 1 * *"],
+  // Regular dependency updates: 1st day of each month,
+  // between midnight and 8am.
+  "schedule": ["* 0-7 1 * *"],
 
-  // Allow existing PRs to be updated outside the scheduled window.
-  "updateNotScheduled": true,
-  "rebaseWhen": "behind-base-branch",
+  // Do not update branches outside their scheduled window.
+  "updateNotScheduled": false,
+
+  // Freeze existing update branches after creation.
+  // Further updates and rebases must be requested manually.
+  "rebaseWhen": "never",
+
+  // Let GitHub merge PRs immediately after required checks pass.
+  "platformAutomerge": true,
+  "automergeType": "pr",
+
+  // Allow only one active Renovate PR/branch per repository.
+  // Prevent overlapping dependency and lock file maintenance PRs.
+  "prConcurrentLimit": 1,
+  "branchConcurrentLimit": 1,
+  "prHourlyLimit": 0,
 
   "separateMajorMinor": false,
 
@@ -30,13 +43,13 @@
     "enabled": false
   },
 
-  // Refresh transitive dependencies on the 3rd day of each month,
-  // after regular dependency updates have ideally been merged.
+  // Refresh transitive dependencies on the 2nd day of each month,
+  // between midnight and 8am.
+  // An outstanding regular dependency PR blocks this operation.
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["* * 3 * *"],
-    "automerge": true,
-    "platformAutomerge": true
+    "schedule": ["* 0-7 2 * *"],
+    "automerge": true
   },
 
   "packageRules": [
@@ -47,13 +60,7 @@
       // Use the group name even if only one dependency is updated.
       "groupSingleUpdates": true,
 
-      "automerge": true,
-
-      // Keep the grouped PR open throughout the 1st day to collect
-      // all available updates and avoid successive individual PRs.
-      // Renovate-managed automerge is allowed from the 2nd day onwards.
-      "platformAutomerge": false,
-      "automergeSchedule": ["* * 2-31 * *"]
+      "automerge": true
     },
     {
       "matchDepNames": ["typescript"],
