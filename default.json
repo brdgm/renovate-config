@@ -8,9 +8,9 @@
   "labels": ["dependencies"],
   "timezone": "Europe/Berlin",
 
-  // Regular dependency updates: 1st day of each month,
-  // between midnight and 8am.
-  "schedule": ["* 0-7 1 * *"],
+  // Regular dependency updates: temporarily on the 4th day
+  // of each month, between midnight and 8am.
+  "schedule": ["* 0-7 4 * *"],
 
   // Do not update branches outside their scheduled window.
   "updateNotScheduled": false,
@@ -24,17 +24,16 @@
   "automergeType": "pr",
 
   // Allow only one active Renovate PR/branch per repository.
-  // Prevent overlapping dependency and lock file maintenance PRs.
   "prConcurrentLimit": 1,
   "branchConcurrentLimit": 1,
   "prHourlyLimit": 0,
 
   "separateMajorMinor": false,
 
-  // Allow explicitly declared Git dependencies with npm 12+,
-  // required for our eslint-plugin-i18n-json fork.
-  // Keep transitive Git dependencies blocked for security reasons.
-  "npmrc": "allow-git=root\n",
+  // Allow explicitly declared Git dependencies with npm 12+.
+  // Require npm releases to be at least 3 days old,
+  // including transitive dependencies during lock file maintenance.
+  "npmrc": "allow-git=root\nmin-release-age=3\n",
   "npmrcMerge": true,
 
   // Do not create dedicated security update PRs.
@@ -43,12 +42,11 @@
     "enabled": false
   },
 
-  // Refresh transitive dependencies on the 2nd day of each month,
-  // between midnight and 8am.
-  // An outstanding regular dependency PR blocks this operation.
+  // Refresh transitive dependencies: temporarily on the 5th day
+  // of each month, between midnight and 8am.
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["* 0-7 2 * *"],
+    "schedule": ["* 0-7 5 * *"],
     "automerge": true
   },
 
@@ -56,11 +54,16 @@
     {
       "matchUpdateTypes": ["major", "minor", "patch", "pin", "pinDigest", "digest"],
       "groupName": "dependencies",
-
-      // Use the group name even if only one dependency is updated.
       "groupSingleUpdates": true,
-
       "automerge": true
+    },
+    {
+      // Exclude recently published npm releases before PR creation.
+      // Do not delay automerge of eligible updates.
+      "matchDatasources": ["npm"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "minimumReleaseAge": "3 days",
+      "internalChecksFilter": "strict"
     },
     {
       "matchDepNames": ["typescript"],
