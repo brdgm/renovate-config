@@ -12,16 +12,9 @@
   // of each month, between midnight and 8am.
   "schedule": ["* 0-7 4 * *"],
 
-  // Do not update branches outside their scheduled window.
-  "updateNotScheduled": false,
-
-  // Freeze existing update branches after creation.
-  // Further updates and rebases must be requested manually.
-  "rebaseWhen": "never",
-
-  // Let GitHub merge PRs immediately after required checks pass.
-  "platformAutomerge": true,
-  "automergeType": "pr",
+  // Let Renovate manage automerge after successful CI checks,
+  // independently of GitHub-native automerge settings.
+  "platformAutomerge": false,
 
   // Allow only one active Renovate PR/branch per repository.
   "prConcurrentLimit": 1,
