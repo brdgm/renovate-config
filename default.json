@@ -8,9 +8,9 @@
   "labels": ["dependencies"],
   "timezone": "Europe/Berlin",
 
-  // Regular dependency updates: temporarily on the 4th day
-  // of each month, between midnight and 8am.
-  "schedule": ["* 0-7 4 * *"],
+  // Regular dependency updates: 1st day of each month,
+  // between midnight and 8am.
+  "schedule": ["* 0-7 1 * *"],
 
   // Let Renovate manage automerge after successful CI checks,
   // independently of GitHub-native automerge settings.
@@ -35,11 +35,11 @@
     "enabled": false
   },
 
-  // Refresh transitive dependencies: temporarily on the 5th day
-  // of each month, between midnight and 8am.
+  // Refresh transitive dependencies on the 2nd day of each month,
+  // between midnight and 8am.
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["* 0-7 5 * *"],
+    "schedule": ["* 0-7 2 * *"],
     "automerge": true
   },
 
