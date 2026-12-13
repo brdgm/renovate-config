@@ -24,9 +24,9 @@
 
   "separateMajorMinor": false,
 
-  // Require npm releases to be at least 3 days old,
+  // Require npm releases to be at least 3 days old, except brdgm packages,
   // including transitive dependencies during lock file maintenance.
-  "npmrc": "min-release-age=3\n",
+  "npmrc": "min-release-age=3\nmin-release-age-exclude=@brdgm/*\n",
   "npmrcMerge": true,
 
   // Do not create dedicated security update PRs.
@@ -54,6 +54,7 @@
       // Exclude recently published npm releases before PR creation.
       // Do not delay automerge of eligible updates.
       "matchDatasources": ["npm"],
+      "matchPackageNames": ["!@brdgm/**"],
       "matchUpdateTypes": ["major", "minor", "patch"],
       "minimumReleaseAge": "3 days",
       "internalChecksFilter": "strict"

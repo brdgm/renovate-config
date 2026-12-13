@@ -12,8 +12,8 @@ The [default preset](default.json) extends Renovate's recommended configuration 
   Lock file maintenance is also automerged.
 - Pins GitHub Actions and reusable workflows to commit digests, except those
   owned by `brdgm`. Existing pins are not removed.
-- Requires npm releases to be at least three days old, including transitive
-  dependencies during lock file maintenance.
+- Requires npm releases to be at least three days old, except `@brdgm/*`
+  packages, including transitive dependencies during lock file maintenance.
 - Restricts TypeScript to versions below 7 and ignores `sass`.
 - Labels PRs `dependencies`, disables semantic commit messages and dedicated
   Renovate vulnerability-alert PRs, and lets Renovate manage automerging.
