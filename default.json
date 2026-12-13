@@ -24,10 +24,9 @@
 
   "separateMajorMinor": false,
 
-  // Allow explicitly declared Git dependencies with npm 12+.
   // Require npm releases to be at least 3 days old,
   // including transitive dependencies during lock file maintenance.
-  "npmrc": "allow-git=root\nmin-release-age=3\n",
+  "npmrc": "min-release-age=3\n",
   "npmrcMerge": true,
 
   // Do not create dedicated security update PRs.
@@ -71,7 +70,6 @@
     }
   ],
   "ignoreDeps": [
-    "sass",
-    "eslint-plugin-i18n-json"
+    "sass"
   ]
 }

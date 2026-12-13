@@ -13,8 +13,7 @@ The [default preset](default.json) extends Renovate's recommended configuration 
 - Pins GitHub Actions and reusable workflows to commit digests, except those
   owned by `brdgm`. Existing pins are not removed.
 - Requires npm releases to be at least three days old, including transitive
-  dependencies during lock file maintenance, and permits root Git dependencies.
-- Restricts TypeScript to versions below 7 and ignores `sass` and
-  `eslint-plugin-i18n-json`.
+  dependencies during lock file maintenance.
+- Restricts TypeScript to versions below 7 and ignores `sass`.
 - Labels PRs `dependencies`, disables semantic commit messages and dedicated
   Renovate vulnerability-alert PRs, and lets Renovate manage automerging.
